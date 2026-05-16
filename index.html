@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学校制服・体操服 ECサイト モックアップ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2744;
+  --navy-light: #253562;
+  --gold: #b8973a;
+  --gold-light: #d4af55;
+  --cream: #f8f5ef;
+  --cream-dark: #ede8df;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #6b6b6b;
+  --border: #ddd8ce;
+  --red-accent: #8b1a1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  background: var(--navy);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'Shippori Mincho', serif;
+  color: var(--gold-light);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+}
+.nav-logo span { color: var(--white); font-size: 11px; display: block; letter-spacing: 0.2em; margin-top: 2px; }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.login-btn {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.cart-icon {
+  color: var(--white);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* ===== PAGE TABS ===== */
+.page-tabs {
+  background: var(--navy-light);
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-bottom: 2px solid var(--gold);
+}
+.tab-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  padding: 12px 40px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all 0.2s;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+.tab-btn.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+  background: rgba(184,151,58,0.08);
+}
+.tab-btn:hover { color: var(--white); }
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== TOP PAGE ===== */
+
+/* Hero */
+.hero {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 60px 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 420px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 80px solid rgba(184,151,58,0.08);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: 30%;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  border: 40px solid rgba(184,151,58,0.05);
+}
+.hero-content { position: relative; z-index: 1; max-width: 500px; }
+.hero-eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.hero-title {
+  font-family: 'Shippori Mincho', serif;
+  color: var(--white);
+  font-size: 36px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.hero-title em {
+  color: var(--gold-light);
+  font-style: normal;
+}
+.hero-desc {
+  color: rgba(255,255,255,0.65);
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+  margin-bottom: 36px;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 14px 32px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  border: none;
+  font-family: 'Noto Sans JP', sans-serif;
+  text-decoration: none;
+}
+.hero-cta::after { content: '→'; font-size: 14px; }
+.hero-visual {
+  position: relative; z-index: 1;
+  display: flex;
+  gap: 16px;
+}
+.hero-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(184,151,58,0.25);
+  padding: 20px;
+  text-align: center;
+  width: 130px;
+}
+.hero-card-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+  display: block;
+}
+.hero-card-label {
+  color: rgba(255,255,255,0.7);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 4px;
+}
+.hero-card-count {
+  color: var(--gold-light);
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+}
+
+/* Login Notice */
+.login-notice {
+  background: var(--navy-light);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.login-notice-text {
+  color: rgba(255,255,255,0.75);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.login-notice-text strong { color: var(--gold-light); }
+.notice-btn {
+  background: none;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 6px 18px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* Category Section */
+.section {
+  padding: 56px 60px;
+}
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+.section-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+}
+.section-title span {
+  display: block;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+.section-link {
+  color: var(--navy);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--navy);
+  padding-bottom: 2px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.category-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.category-card:hover { box-shadow: 0 4px 24px rgba(26,39,68,0.12); }
+.category-card-img {
+  height: 160px;
+  background: var(--cream-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.category-card-img::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+.category-card-body { padding: 16px 20px; }
+.category-card-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 4px;
+  letter-spacing: 0.08em;
+}
+.category-card-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+.category-badge {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-size: 10px;
+  padding: 3px 8px;
+  letter-spacing: 0.1em;
+}
+
+/* Info Banner */
+.info-banner {
+  background: var(--navy);
+  margin: 0 60px;
+  padding: 32px 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background-color: rgba(184,151,58,0.2);
+}
+.info-item {
+  background: var(--navy);
+  padding: 24px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.info-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.info-item-title {
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+.info-item-desc {
+  color: rgba(255,255,255,0.55);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* School List */
+.school-section {
+  padding: 56px 60px;
+  background: var(--white);
+}
+.school-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.school-item {
+  border: 1px solid var(--border);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--cream);
+}
+.school-item:hover {
+  border-color: var(--gold);
+  background: var(--white);
+}
+.school-item-left { display: flex; align-items: center; gap: 14px; }
+.school-item-icon {
+  width: 44px; height: 44px;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.school-item-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 14px;
+  color: var(--navy);
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+}
+.school-item-type {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+.school-arrow {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+/* ===== PRODUCT PAGE ===== */
+.product-breadcrumb {
+  padding: 14px 60px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+.product-breadcrumb a { color: var(--navy); text-decoration: none; }
+.product-breadcrumb span { margin: 0 8px; }
+
+.product-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--white);
+  min-height: 600px;
+}
+
+/* Product Images */
+.product-images {
+  padding: 40px;
+  background: var(--cream);
+  border-right: 1px solid var(--border);
+}
+.main-image {
+  background: var(--cream-dark);
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  position: relative;
+}
+.main-image-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-size: 10px;
+  padding: 4px 10px;
+  letter-spacing: 0.12em;
+}
+.thumb-row {
+  display: flex;
+  gap: 10px;
+}
+.thumb {
+  width: 72px; height: 72px;
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+}
+.thumb.active { border-color: var(--navy); border-width: 2px; }
+
+/* Product Info */
+.product-info {
+  padding: 40px 44px;
+}
+.product-school-tag {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-size: 10px;
+  padding: 4px 12px;
+  letter-spacing: 0.15em;
+  margin-bottom: 14px;
+}
+.product-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 24px;
+  color: var(--navy);
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.product-code {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+.product-price-area {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.price-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.price-main {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  color: var(--navy);
+  letter-spacing: 0.05em;
+}
+.price-tax { font-size: 12px; color: var(--text-muted); margin-left: 4px; }
+
+/* Variants */
+.variant-group { margin-bottom: 22px; }
+.variant-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.variant-label span { color: var(--text-muted); font-weight: 400; }
+.size-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.size-btn {
+  border: 1px solid var(--border);
+  background: var(--white);
+  padding: 7px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: all 0.15s;
+  color: var(--text);
+}
+.size-btn:hover { border-color: var(--navy); }
+.size-btn.selected {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+.size-btn.soldout {
+  color: var(--border);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Delivery Address */
+.address-area {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+.address-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.address-title a { color: var(--gold); font-weight: 400; }
+.address-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.address-field {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--white);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  outline: none;
+}
+.address-field:focus { border-color: var(--navy); }
+
+/* Qty & Cart */
+.qty-cart-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.qty-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.qty-btn {
+  width: 36px; height: 44px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--navy);
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.qty-input {
+  width: 44px; height: 44px;
+  border: none;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: center;
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  outline: none;
+  background: var(--white);
+}
+.cart-btn {
+  flex: 1;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: background 0.2s;
+}
+.cart-btn:hover { background: var(--navy-light); }
+.buy-btn {
+  width: 100%;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  margin-bottom: 20px;
+  transition: background 0.2s;
+}
+.buy-btn:hover { background: var(--gold-light); }
+
+/* Product Meta */
+.product-meta {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.meta-key { color: var(--text-muted); letter-spacing: 0.05em; }
+.meta-val { color: var(--text); letter-spacing: 0.03em; }
+.stock-ok { color: #1D9E75; font-weight: 500; }
+.stock-low { color: #BA7517; font-weight: 500; }
+
+/* Product Tabs */
+.product-tabs-area {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 0 60px;
+}
+.product-tab-nav {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+.product-tab-btn {
+  background: none;
+  border: none;
+  padding: 14px 28px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+}
+.product-tab-btn.active {
+  color: var(--navy);
+  border-bottom-color: var(--gold);
+}
+.product-tab-content {
+  padding: 32px 0;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--text-muted);
+  max-width: 700px;
+}
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 12px;
+}
+.size-table th, .size-table td {
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  text-align: center;
+}
+.size-table th {
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.size-table tr:nth-child(even) td { background: var(--cream); }
+
+/* Footer */
+.footer {
+  background: var(--navy);
+  padding: 40px 60px 24px;
+  margin-top: 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 20px;
+}
+.footer-brand {
+  font-family: 'Shippori Mincho', serif;
+  color: var(--gold-light);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+.footer-desc {
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+}
+.footer-col-title {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+.footer-col ul li a {
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.footer-copy {
+  color: rgba(255,255,255,0.3);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+/* ===== HAMBURGER MENU ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--gold-light);
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: block;
+  background: var(--navy-light);
+  padding: 0;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+  visibility: hidden;
+}
+.mobile-menu.open {
+  max-height: 400px;
+  visibility: visible;
+}
+.mobile-menu ul {
+  list-style: none;
+  padding: 12px 0;
+}
+.mobile-menu ul li a {
+  display: block;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 12px 24px;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.mobile-menu-actions {
+  padding: 16px 24px;
+  display: flex;
+  gap: 10px;
+}
+.mobile-login-btn {
+  flex: 1;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.mobile-cart-btn {
+  flex: 1;
+  background: none;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 12px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* ===== STICKY BOTTOM BAR (mobile product page) ===== */
+.sticky-bottom {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+  z-index: 200;
+  gap: 10px;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+}
+.sticky-cart {
+  flex: 1;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  height: 48px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.sticky-buy {
+  flex: 1;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  height: 48px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+  /* Nav */
+  .nav {
+    padding: 0 16px;
+    height: 56px;
+  }
+  .nav-logo { font-size: 14px; }
+  .nav-logo span { font-size: 10px; }
+  .nav-links { display: none !important; }
+  .nav-right { display: none !important; }
+  .hamburger { display: flex !important; }
+  .mobile-menu { display: block !important; }
+
+  /* Page tabs */
+  .tab-btn { padding: 10px 20px; font-size: 11px; }
+
+  /* Hero */
+  .hero {
+    flex-direction: column;
+    padding: 40px 20px 36px;
+    min-height: auto;
+    gap: 28px;
+  }
+  .hero-title { font-size: 24px; }
+  .hero-desc { font-size: 12px; margin-bottom: 24px; }
+  .hero-cta { width: 100%; justify-content: center; padding: 14px 20px; }
+  .hero-visual { width: 100%; justify-content: space-between; }
+  .hero-card { width: calc(33% - 8px); padding: 14px 8px; }
+  .hero-card-icon { font-size: 24px; margin-bottom: 6px; }
+  .hero-card-count { font-size: 18px; }
+
+  /* Login notice */
+  .login-notice {
+    flex-direction: column;
+    padding: 14px 16px;
+    gap: 10px;
+    text-align: center;
+  }
+  .notice-btn { width: 100%; padding: 10px; }
+
+  /* Section */
+  .section { padding: 36px 16px; }
+  .section-title { font-size: 18px; }
+
+  /* Category grid → 1 column */
+  .category-grid { grid-template-columns: 1fr; gap: 12px; }
+  .category-card-img { height: 120px; font-size: 40px; }
+
+  /* Info banner → 2x2 grid */
+  .info-banner {
+    margin: 0 16px;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+  }
+  .info-item { padding: 16px 14px; }
+  .info-icon { font-size: 20px; }
+  .info-item-title { font-size: 11px; }
+  .info-item-desc { font-size: 10px; }
+
+  /* School list → 1 column */
+  .school-section { padding: 36px 16px; }
+  .school-list { grid-template-columns: 1fr; gap: 10px; }
+  .school-item { padding: 14px 16px; }
+
+  /* Footer */
+  .footer { padding: 32px 16px 20px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+
+  /* Product page */
+  .product-breadcrumb { padding: 10px 16px; font-size: 10px; }
+  .product-layout { grid-template-columns: 1fr; }
+  .product-images {
+    padding: 20px 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .main-image { height: 260px; font-size: 72px; }
+  .thumb { width: 56px; height: 56px; font-size: 22px; }
+
+  .product-info { padding: 20px 16px 100px; } /* bottom padding for sticky bar */
+  .product-name { font-size: 18px; }
+  .price-main { font-size: 24px; }
+
+  /* Size buttons larger for touch */
+  .size-btn { padding: 10px 14px; font-size: 13px; min-width: 60px; text-align: center; }
+
+  /* Address form */
+  .address-row { flex-direction: column; gap: 8px; }
+  .address-field { font-size: 16px; } /* prevent zoom on iOS */
+
+  /* Qty & cart buttons hidden on mobile (replaced by sticky bar) */
+  .qty-cart-row { display: none; }
+  .buy-btn { display: none; }
+
+  /* Show sticky bottom bar */
+  .sticky-bottom { display: flex; }
+
+  /* Product tabs */
+  .product-tabs-area { padding: 0 16px; }
+  .product-tab-btn { padding: 12px 16px; font-size: 12px; }
+  .product-tab-content { padding: 20px 0 80px; font-size: 13px; }
+
+  /* Size table scrollable */
+  .size-table { font-size: 11px; }
+  .size-table th, .size-table td { padding: 6px 8px; }
+  .product-tabs-area { overflow-x: auto; }
+}
+
+@media (max-width: 380px) {
+  .hero-title { font-size: 20px; }
+  .hero-card { padding: 10px 6px; }
+  .hero-card-label { font-size: 9px; }
+  .hero-card-count { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-logo">
+    学校制服・体操服ショップ
+    <span>SCHOOL UNIFORM ONLINE STORE</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">中学校制服</a></li>
+    <li><a href="#">小学校体操服</a></li>
+    <li><a href="#">郷土芸能</a></li>
+    <li><a href="#">サイズ表</a></li>
+    <li><a href="#">お問い合わせ</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="cart-icon">🛒 カート (0)</span>
+    <button class="login-btn">ログイン</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#">中学校制服</a></li>
+    <li><a href="#">小学校体操服</a></li>
+    <li><a href="#">郷土芸能</a></li>
+    <li><a href="#">サイズ表</a></li>
+    <li><a href="#">お問い合わせ</a></li>
+  </ul>
+  <div class="mobile-menu-actions">
+    <button class="mobile-login-btn">ログイン</button>
+    <button class="mobile-cart-btn">🛒 カート (0)</button>
+  </div>
+</div>
+
+<!-- PAGE TABS -->
+<div class="page-tabs">
+  <button class="tab-btn active" onclick="showPage('top', this)">▶ トップページ</button>
+  <button class="tab-btn" onclick="showPage('product', this)">▶ 商品詳細ページ</button>
+</div>
+
+<!-- ===== TOP PAGE ===== -->
+<div id="page-top" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">SCHOOL UNIFORM ONLINE STORE</div>
+      <h1 class="hero-title">
+        制服・体操服の<br>
+        ご購入は<em>学校別</em>ログインで<br>
+        かんたんに。
+      </h1>
+      <p class="hero-desc">
+        お子さまが通われる学校を選んでログインすると、<br>
+        その学校の指定商品だけが表示されます。<br>
+        お手持ちのスマートフォンから簡単にご注文いただけます。
+      </p>
+      <a class="hero-cta" href="#">学校を選んでログイン</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <span class="hero-card-icon">🏫</span>
+        <span class="hero-card-label">取扱校数</span>
+        <span class="hero-card-count">12校</span>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">👕</span>
+        <span class="hero-card-label">掲載商品</span>
+        <span class="hero-card-count">28点</span>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-icon">📦</span>
+        <span class="hero-card-label">メーカー直送</span>
+        <span class="hero-card-count">対応</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Notice -->
+  <div class="login-notice">
+    <span class="login-notice-text">ご購入には<strong>学校別ログイン</strong>が必要です。配布されたIDとパスワードをご準備ください。</span>
+    <button class="notice-btn">ログインはこちら</button>
+  </div>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <span>CATEGORY</span>
+        カテゴリから探す
+      </div>
+      <a href="#" class="section-link">すべてのカテゴリ</a>
+    </div>
+    <div class="category-grid">
+      <div class="category-card">
+        <div class="category-card-img">
+          🎒
+          <span class="category-badge">中学校</span>
+        </div>
+        <div class="category-card-body">
+          <div class="category-card-name">中学校制服</div>
+          <div class="category-card-count">17点掲載 ／ 上衣・スラックス・スカートほか</div>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-card-img">
+          👟
+          <span class="category-badge">小・中学校</span>
+        </div>
+        <div class="category-card-body">
+          <div class="category-card-name">体操服・ジャージ</div>
+          <div class="category-card-count">小学校5点・中学校共用 ／ トレシャツ・ハーフパンツほか</div>
+        </div>
+      </div>
+      <div class="category-card">
+        <div class="category-card-img">
+          🥁
+          <span class="category-badge">郷土芸能</span>
+        </div>
+        <div class="category-card-body">
+          <div class="category-card-name">郷土芸能イベント用品</div>
+          <div class="category-card-count">6点掲載 ／ タスキ・腰帯・足袋・ぞうりほか</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Banner -->
+  <div class="info-banner">
+    <div class="info-item">
+      <span class="info-icon">🚚</span>
+      <div>
+        <div class="info-item-title">メーカー直送</div>
+        <div class="info-item-desc">ご注文後、メーカーより直接お届けします。</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">💳</span>
+      <div>
+        <div class="info-item-title">各種決済対応</div>
+        <div class="info-item-desc">クレジットカード・銀行振込・PayPayに対応。</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📱</span>
+      <div>
+        <div class="info-item-title">スマホ対応</div>
+        <div class="info-item-desc">スマートフォンから快適にご注文いただけます。</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">🏠</span>
+      <div>
+        <div class="info-item-title">発送先を別指定</div>
+        <div class="info-item-desc">購入者と発送先のお届け先を別々に登録できます。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- School List -->
+  <section class="school-section">
+    <div class="section-header">
+      <div class="section-title">
+        <span>SCHOOL LIST</span>
+        学校一覧
+      </div>
+    </div>
+    <div class="school-list">
+      <div class="school-item">
+        <div class="school-item-left">
+          <div class="school-item-icon">🏫</div>
+          <div>
+            <div class="school-item-name">〇〇市立第一中学校</div>
+            <div class="school-item-type">中学校 ／ 制服・体操服・ジャージ</div>
+          </div>
+        </div>
+        <span class="school-arrow">›</span>
+      </div>
+      <div class="school-item">
+        <div class="school-item-left">
+          <div class="school-item-icon">🏫</div>
+          <div>
+            <div class="school-item-name">〇〇市立第二中学校</div>
+            <div class="school-item-type">中学校 ／ 制服・体操服・ジャージ</div>
+          </div>
+        </div>
+        <span class="school-arrow">›</span>
+      </div>
+      <div class="school-item">
+        <div class="school-item-left">
+          <div class="school-item-icon">🏫</div>
+          <div>
+            <div class="school-item-name">〇〇市立東小学校</div>
+            <div class="school-item-type">小学校 ／ 体操服・ジャージ・郷土芸能用品</div>
+          </div>
+        </div>
+        <span class="school-arrow">›</span>
+      </div>
+      <div class="school-item">
+        <div class="school-item-left">
+          <div class="school-item-icon">🏫</div>
+          <div>
+            <div class="school-item-name">〇〇市立西小学校</div>
+            <div class="school-item-type">小学校 ／ 体操服・ジャージ・郷土芸能用品</div>
+          </div>
+        </div>
+        <span class="school-arrow">›</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">学校制服・体操服ショップ</div>
+        <p class="footer-desc">学校指定の制服・体操服・郷土芸能用品を<br>オンラインでご購入いただけるサービスです。<br>ご不明な点はお気軽にお問い合わせください。</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">MENU</div>
+        <ul>
+          <li><a href="#">トップページ</a></li>
+          <li><a href="#">カテゴリ一覧</a></li>
+          <li><a href="#">学校一覧</a></li>
+          <li><a href="#">サイズ表</a></li>
+          <li><a href="#">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">INFO</div>
+        <ul>
+          <li><a href="#">特定商取引法に基づく表記</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">配送について</a></li>
+          <li><a href="#">返品・交換について</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 学校制服・体操服ショップ. All Rights Reserved.</div>
+  </footer>
+
+</div>
+
+<!-- ===== PRODUCT PAGE ===== -->
+<div id="page-product" class="page">
+
+  <!-- Breadcrumb -->
+  <div class="product-breadcrumb">
+    <a href="#">トップ</a><span>›</span>
+    <a href="#">中学校制服</a><span>›</span>
+    〇〇市立第一中学校<span>›</span>
+    制服 上衣（男子）
+  </div>
+
+  <!-- Product Layout -->
+  <div class="product-layout">
+
+    <!-- Images -->
+    <div class="product-images">
+      <div class="main-image">
+        👔
+        <span class="main-image-badge">中学校制服</span>
+      </div>
+      <div class="thumb-row">
+        <div class="thumb active">👔</div>
+        <div class="thumb">🔍</div>
+        <div class="thumb">📐</div>
+        <div class="thumb">🏷️</div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="product-info">
+      <span class="product-school-tag">〇〇市立第一中学校</span>
+      <h1 class="product-name">制服 上衣（男子）<br>学校指定 標準型学生服</h1>
+      <div class="product-code">品番：MJ-001-M ／ メーカー：○○被服</div>
+
+      <div class="product-price-area">
+        <div class="price-label">販売価格（税込）</div>
+        <span class="price-main">¥18,700</span>
+        <span class="price-tax">（税込）</span>
+      </div>
+
+      <!-- Size Selection -->
+      <div class="variant-group">
+        <div class="variant-label">サイズを選択 <span>→ サイズ表はこちら</span></div>
+        <div class="size-grid">
+          <button class="size-btn">155A</button>
+          <button class="size-btn">160A</button>
+          <button class="size-btn selected">165A</button>
+          <button class="size-btn">170A</button>
+          <button class="size-btn">175A</button>
+          <button class="size-btn">180A</button>
+          <button class="size-btn">185A</button>
+          <button class="size-btn">190A</button>
+          <button class="size-btn">180B</button>
+          <button class="size-btn">185B</button>
+          <button class="size-btn soldout">190B</button>
+        </div>
+      </div>
+
+      <!-- Delivery Address -->
+      <div class="address-area">
+        <div class="address-title">
+          お届け先（購入者と別に指定可）
+          <a href="#">登録済み住所から選ぶ</a>
+        </div>
+        <div class="address-row">
+          <input class="address-field" placeholder="お届け先 氏名" style="flex:1.2">
+          <input class="address-field" placeholder="郵便番号">
+        </div>
+        <div class="address-row">
+          <input class="address-field" placeholder="都道府県・市区町村・番地・建物名">
+        </div>
+      </div>
+
+      <!-- Qty & Cart -->
+      <div class="qty-cart-row">
+        <div class="qty-control">
+          <button class="qty-btn">−</button>
+          <input class="qty-input" type="number" value="1" min="1">
+          <button class="qty-btn">＋</button>
+        </div>
+        <button class="cart-btn">カートに追加</button>
+      </div>
+      <button class="buy-btn">今すぐ購入する</button>
+
+      <!-- Meta -->
+      <div class="product-meta">
+        <div class="meta-row">
+          <span class="meta-key">在庫状況</span>
+          <span class="meta-val stock-ok">● 在庫あり（165A）</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">発送</span>
+          <span class="meta-val">メーカー直送（ご注文から5〜10営業日）</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">送料</span>
+          <span class="meta-val">全国一律 ¥880（税込）</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">決済方法</span>
+          <span class="meta-val">クレジットカード ／ 銀行振込 ／ PayPay</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key">返品・交換</span>
+          <span class="meta-val">未使用・タグ付きに限り7日以内</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Tabs -->
+  <div class="product-tabs-area">
+    <div class="product-tab-nav">
+      <button class="product-tab-btn active" onclick="showProductTab('detail', this)">商品説明</button>
+      <button class="product-tab-btn" onclick="showProductTab('size', this)">サイズ表</button>
+      <button class="product-tab-btn" onclick="showProductTab('shipping', this)">配送・返品</button>
+    </div>
+
+    <div id="ptab-detail" class="product-tab-content">
+      <p>〇〇市立第一中学校指定の標準型学生服（上衣・男子用）です。</p>
+      <br>
+      <p>耐久性に優れた素材を使用し、毎日の着用にも安心してお使いいただけます。
+      型崩れしにくい仕様で、長期間きれいな状態を保てます。</p>
+      <br>
+      <p>■ 素材：ポリエステル70%・ウール30%<br>
+      ■ 色：黒（学校指定色）<br>
+      ■ 生産国：日本</p>
+    </div>
+
+    <div id="ptab-size" class="product-tab-content" style="display:none">
+      <table class="size-table">
+        <tr>
+          <th>サイズ</th><th>身長目安(cm)</th><th>胸囲目安(cm)</th><th>着丈(cm)</th><th>袖丈(cm)</th>
+        </tr>
+        <tr><td>155A</td><td>150〜157</td><td>78〜83</td><td>66</td><td>56</td></tr>
+        <tr><td>160A</td><td>157〜163</td><td>82〜87</td><td>68</td><td>58</td></tr>
+        <tr><td>165A</td><td>163〜168</td><td>86〜91</td><td>70</td><td>60</td></tr>
+        <tr><td>170A</td><td>168〜173</td><td>90〜95</td><td>72</td><td>62</td></tr>
+        <tr><td>175A</td><td>173〜178</td><td>94〜99</td><td>74</td><td>64</td></tr>
+        <tr><td>180A</td><td>178〜183</td><td>98〜103</td><td>76</td><td>66</td></tr>
+        <tr><td>185A</td><td>183〜188</td><td>102〜107</td><td>78</td><td>68</td></tr>
+        <tr><td>190A</td><td>188〜193</td><td>106〜111</td><td>80</td><td>70</td></tr>
+        <tr><td>180B</td><td>178〜183</td><td>106〜111</td><td>76</td><td>66</td></tr>
+        <tr><td>185B</td><td>183〜188</td><td>110〜115</td><td>78</td><td>68</td></tr>
+      </table>
+      <p style="margin-top:12px;font-size:11px;color:var(--text-muted)">※ サイズは目安です。個人差がありますのでご注意ください。</p>
+    </div>
+
+    <div id="ptab-shipping" class="product-tab-content" style="display:none">
+      <p><strong>■ 配送について</strong><br>
+      メーカー（○○被服）より直接お届けします。ご注文確認後、5〜10営業日以内に発送いたします。<br>
+      送料は全国一律880円（税込）です。</p>
+      <br>
+      <p><strong>■ 返品・交換について</strong><br>
+      商品到着後7日以内、未使用・タグ付きの場合に限り返品・交換を承ります。<br>
+      サイズ違いの交換は1回まで無料で対応いたします。<br>
+      お名前刺繍・裾上げ等の加工後はご対応できかねます。</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-copy">© 2026 学校制服・体操服ショップ. All Rights Reserved.</div>
+  </footer>
+
+  <!-- Sticky Bottom Bar (mobile only) -->
+  <div class="sticky-bottom" id="stickyBar">
+    <button class="sticky-cart">カートに追加</button>
+    <button class="sticky-buy">今すぐ購入</button>
+  </div>
+
+</div>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+
+function showPage(page, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  btn.classList.add('active');
+  // スティッキーバーは商品ページのみ表示
+  const bar = document.getElementById('stickyBar');
+  if (bar) bar.style.display = page === 'product' ? 'flex' : 'none';
+  // メニューを閉じる
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+function showProductTab(tab, btn) {
+  document.querySelectorAll('.product-tab-content').forEach(c => c.style.display = 'none');
+  document.querySelectorAll('.product-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('ptab-' + tab).style.display = 'block';
+  btn.classList.add('active');
+}
+
+document.querySelectorAll('.size-btn:not(.soldout)').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>
